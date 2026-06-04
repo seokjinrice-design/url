@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Finance Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#FDF6EE;--cream2:#FAF0E6;--pink:#F8D7E3;--pm:#F2B8CF;--pd:#E8A0BE;--pr:#C2607F;--b:#F0CCDB;--b2:#F5DDE8;--mo:#3D2314;--mm:#7A4A35;--ms:#B08878;--mp:#D4B8AE;--wh:#FFFCF8;--gr:#2E7D52;--gb:#F0FBF4;--gd:#B7E5C8}
+html,body{height:100%;margin:0;padding:0;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--mo);display:flex;flex-direction:column;height:100vh;width:100vw}
+header{height:56px;background:var(--wh);border-bottom:1px solid var(--b);padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;box-shadow:0 1px 10px rgba(61,35,20,.05);width:100%}
+.htitle{font-size:15px;font-weight:700;color:var(--mo)}.htitle span{color:var(--pr)}
+.pw{display:flex;align-items:center;gap:8px}.pl{font-size:11px;font-weight:600;color:var(--ms)}
+.po{width:130px;height:5px;background:var(--pink);border-radius:5px;overflow:hidden}
+.pi{height:100%;background:linear-gradient(90deg,var(--pd),var(--pr));border-radius:5px;transition:width .4s}
+.pp{font-size:11px;font-weight:700;color:var(--pr)}
+.rbtn{background:none;border:1px solid var(--b);border-radius:40px;color:var(--ms);font-family:'Inter',sans-serif;font-size:10px;font-weight:600;padding:3px 11px;cursor:pointer;margin-left:10px;transition:all .15s}
+.rbtn:hover{border-color:var(--pr);color:var(--pr)}
+.app{display:flex;flex:1;overflow:hidden;height:calc(100vh - 56px);width:100%}
+/* sidebar */
+.sb{width:252px;flex-shrink:0;background:var(--wh);border-right:1px solid var(--b);overflow-y:auto;padding:12px 0}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:var(--b);border-radius:3px}
+.su{padding:8px 18px 3px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--mp)}
+.si{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;transition:background .12s;border-left:3px solid transparent}
+.si:hover{background:var(--cream)}.si.active{background:var(--pink);border-left-color:var(--pr)}
+.si.done .ln{background:var(--gr);color:#fff;border-color:transparent}
+.ln{width:21px;height:21px;border-radius:50%;background:var(--pink);border:1.5px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--mm);flex-shrink:0}
+.si.active .ln{background:var(--pr);color:#fff;border-color:transparent}
+.lname{font-size:11.5px;font-weight:500;color:var(--mo);line-height:1.3}.si.done .lname{color:var(--ms)}
+.ck{font-size:10px;margin-left:auto;color:var(--gr)}
+/* main */
+.main{flex:1;overflow-y:auto;padding:32px 48px}
+.main::-webkit-scrollbar{width:4px}.main::-webkit-scrollbar-thumb{background:var(--b);border-radius:4px}
+.utag{display:inline-block;background:var(--pink);border:1px solid var(--b);border-radius:40px;padding:3px 12px;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--pr);margin-bottom:10px}
+.ltitle{font-size:24px;font-weight:700;color:var(--mo);line-height:1.25;margin-bottom:5px;letter-spacing:-.5px}
+.lsub{font-size:13.5px;color:var(--ms);margin-bottom:26px;line-height:1.5}
+.cb{font-size:13.5px;line-height:1.85;color:var(--mm)}
+.cb h3{font-size:15px;font-weight:700;color:var(--mo);margin:22px 0 8px}
+.cb h4{font-size:13px;font-weight:700;color:var(--mm);margin:16px 0 6px}
+.cb p{margin-bottom:12px}.cb ul,.cb ol{margin:8px 0 12px 20px}.cb li{margin-bottom:5px}
+.cb strong{color:var(--mo);font-weight:600}.cb em{color:var(--pr);font-style:normal;font-weight:600}
+.box{border-radius:11px;padding:14px 16px;margin:18px 0;border:1px solid}
+.box.tip{background:var(--pink);border-color:var(--b)}.box.warn{background:#FFF9EC;border-color:#F5D87A}.box.eg{background:var(--gb);border-color:var(--gd)}.box.info{background:#F0F4FF;border-color:#C5D5FF}
+.blabel{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.box.tip .blabel{color:var(--pr)}.box.warn .blabel{color:#9A7000}.box.eg .blabel{color:var(--gr)}.box.info .blabel{color:#3B5BBD}
+.box p{margin:0;font-size:12.5px;color:var(--mm);line-height:1.6}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.tc{background:var(--wh);border:1px solid var(--b);border-radius:9px;padding:11px 13px}
+.tw{font-size:11.5px;font-weight:700;color:var(--pr);margin-bottom:2px}.td{font-size:11.5px;color:var(--mm);line-height:1.4}
+/* quiz */
+.qs{background:var(--wh);border:1.5px solid var(--b);border-radius:13px;padding:22px;margin-top:28px}
+.qt{font-size:13.5px;font-weight:700;color:var(--mo);margin-bottom:3px}.qst{font-size:11.5px;color:var(--ms);margin-bottom:18px}
+.qq{font-size:13px;font-weight:600;color:var(--mo);margin-bottom:9px}
+.qow{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.qo{background:var(--cream);border:1.5px solid var(--b);border-radius:8px;padding:9px 13px;font-size:12.5px;color:var(--mm);cursor:pointer;transition:all .15s;text-align:left}
+.qo:hover{background:var(--pink);border-color:var(--pd);color:var(--mo)}
+.qo.cor{background:var(--gb);border-color:var(--gd);color:var(--gr);font-weight:600}
+.qo.wrg{background:#FFF0F0;border-color:#F5C0C0;color:#C0392B}
+.qfb{font-size:12px;padding:9px 13px;border-radius:7px;margin-bottom:12px;display:none;line-height:1.5}
+.qfb.show{display:block}.qfb.cor{background:var(--gb);color:var(--gr);border:1px solid var(--gd)}.qfb.wrg{background:#FFF0F0;color:#C0392B;border:1px solid #F5C0C0}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--b2)}
+.btn{border:none;border-radius:40px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;padding:9px 20px;cursor:pointer;transition:all .15s}
+.btn-o{background:var(--wh);border:1.5px solid var(--b);color:var(--mm)}.btn-o:hover{border-color:var(--pd);color:var(--mo)}
+.btn-p{background:linear-gradient(135deg,var(--pd),var(--pr));color:#fff;box-shadow:0 3px 10px rgba(194,96,127,.28)}.btn-p:hover{opacity:.88;transform:translateY(-1px)}
+.btn-g{background:linear-gradient(135deg,#48bb78,var(--gr));color:#fff;box-shadow:0 3px 10px rgba(46,125,82,.25)}.btn-g:hover{opacity:.88;transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+/* right panel */
+.rp{width:260px;flex-shrink:0;background:var(--wh);border-left:1px solid var(--b);display:flex;flex-direction:column;overflow:hidden}
+.rp-top{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--b2)}
+.rp-col{padding:13px 13px}.rp-col:first-child{border-right:1px solid var(--b2)}
+.rpt{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mp);margin-bottom:9px}
+.sc{background:var(--cream);border:1px solid var(--b2);border-radius:9px;padding:10px;margin-bottom:7px;text-align:center}
+.sn{font-size:20px;font-weight:700;color:var(--pr)}.sl{font-size:9px;color:var(--ms);margin-top:1px}
+.mt{padding:6px 0;border-bottom:1px solid var(--b2)}.mt:last-child{border-bottom:none}
+.mw{font-size:10.5px;font-weight:700;color:var(--pr)}.md{font-size:10px;color:var(--ms);line-height:1.4;margin-top:1px}
+.qref-row{display:flex;justify-content:space-between;padding:5px 8px;background:var(--cream);border-radius:6px;border:1px solid var(--b2);margin-bottom:4px}
+.qrl{font-size:10.5px;color:var(--mm)}.qrv{font-size:10.5px;font-weight:700;color:var(--pr)}
+.rp-bot{flex:1;display:flex;flex-direction:column}
+.rp-sec{padding:12px 13px;border-bottom:1px solid var(--b2)}
+.tip-card{background:var(--pink);border:1px solid var(--b);border-radius:9px;padding:10px 12px}
+.tip-lbl{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--pr);margin-bottom:4px}
+.tip-txt{font-size:11.5px;color:var(--mm);line-height:1.6}
+.tip-nav{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.tip-idx{font-size:10px;color:var(--mp)}.tip-arrows{display:flex;gap:5px}
+.tip-arr{background:none;border:1px solid var(--b);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;color:var(--ms);transition:all .15s}
+.tip-arr:hover{border-color:var(--pr);color:var(--pr)}
+.notes-wrap{flex:1;display:flex;flex-direction:column;padding:12px 13px}
+textarea.notes{width:100%;flex:1;min-height:100px;background:var(--cream);border:1.5px solid var(--b);border-radius:9px;padding:9px 11px;font-family:'Inter',sans-serif;font-size:12px;color:var(--mo);outline:none;resize:none;line-height:1.7;transition:border-color .2s}
+textarea.notes:focus{border-color:var(--pd)}
+.notes-sv{font-size:9.5px;color:var(--mp);margin-top:4px;height:12px}
+/* word bank */
+.wb-search{width:100%;background:var(--pink);border:1.5px solid var(--b);border-radius:40px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13px;color:var(--mo);outline:none;margin-bottom:12px}
+.wb-search:focus{border-color:var(--pd)}
+.wb-cats{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.wcat{border:1px solid var(--b);border-radius:40px;background:var(--pink);color:var(--mm);font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;padding:4px 12px;cursor:pointer;transition:all .15s}
+.wcat:hover{background:var(--pm)}.wcat.active{background:var(--pr);color:#fff;border-color:transparent}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wcard{background:var(--wh);border:1px solid var(--b);border-radius:9px;padding:12px 14px}
+.wcard:hover{border-color:var(--pd)}
+.wword{font-size:12.5px;font-weight:700;color:var(--pr);margin-bottom:2px}
+.wcat-tag{font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mp);margin-bottom:4px}
+.wdef{font-size:12px;color:var(--mm);line-height:1.5}
+.wex{font-size:11px;color:var(--ms);margin-top:4px;font-style:italic}
+.wb-count{font-size:11px;color:var(--ms);margin-bottom:10px}
+/* completion */
+.comp{text-align:center;padding:50px 20px}
+.comp h2{font-size:26px;font-weight:700;color:var(--mo);margin-bottom:8px}
+.comp p{font-size:14px;color:var(--ms);max-width:420px;margin:0 auto 22px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="htitle">Finance <span>Academy</span></div>
+  <div class="pw">
+    <span class="pl">Progress</span>
+    <div class="po"><div class="pi" id="pbar" style="width:0%"></div></div>
+    <span class="pp" id="ppct">0%</span>
+    <button class="rbtn" onclick="resetProg()">↺ Reset</button>
+  </div>
+</header>
+<div class="app">
+  <div class="sb" id="sb"></div>
+  <div class="main" id="mc"></div>
+  <div class="rp" id="rp"></div>
+</div>
+<script>
+const WB=[
+  {w:'Time Value of Money',c:'Theory',d:'A dollar today is worth more than a dollar in the future because money available now can be invested to earn returns.',ex:'$1,000 today at 8%/yr = $1,080 in one year. So $1,000 in one year is only worth ~$926 today (present value).'},
+  {w:'Present Value (PV)',c:'Theory',d:'The current value of a future sum of money, discounted at a required rate of return.',ex:'To receive $10,000 in 5 years at 6% discount rate, PV = $10,000 ÷ (1.06)⁵ = $7,473 today.'},
+  {w:'Future Value (FV)',c:'Theory',d:'The value of a current asset at a future date based on an assumed growth rate.',ex:'$5,000 invested at 8% for 10 years: FV = $5,000 × (1.08)¹⁰ = $10,794.'},
+  {w:'Compound Interest',c:'Theory',d:'Earning interest on both your principal and previously earned interest. The engine of long-term wealth.',ex:'$10,000 at 8%/yr for 30 years = $100,627. You earned $90,627 in interest — 9x your original investment.'},
+  {w:'Inflation',c:'Theory',d:'The rate at which the general price level rises, eroding the purchasing power of money over time.',ex:'$100 in 2000 had the same purchasing power as ~$175 in 2024. Inflation averaged ~2.3%/yr.'},
+  {w:'Real Rate of Return',c:'Theory',d:'The investment return after adjusting for inflation. Real Return ≈ Nominal Return − Inflation Rate.',ex:'Your portfolio returned 9% but inflation was 3%. Real return = ~6%. That is your true increase in purchasing power.'},
+  {w:'Discount Rate',c:'Theory',d:'The interest rate used to calculate present value of future cash flows. Represents the minimum required return or opportunity cost.',ex:'If your required return is 7%, you discount all future cash flows at 7% to determine what they are worth today.'},
+  {w:'Risk',c:'Risk',d:'The possibility that actual returns will differ from expected returns. Higher potential return generally requires accepting higher risk.',ex:'T-bills (nearly risk-free) return ~4–5%. Small-cap stocks return ~12% historically but with much higher volatility.'},
+  {w:'Standard Deviation',c:'Risk',d:'A statistical measure of how much returns fluctuate around the average. The most common measure of investment volatility.',ex:'S&P 500 average return ~10%/yr, standard deviation ~15%. This means returns typically range from −5% to +25% in any given year.'},
+  {w:'Beta',c:'Risk',d:'Measures how much a stock moves relative to the overall market. Beta of 1 = moves with the market. Beta >1 = more volatile. Beta <1 = less volatile.',ex:'A stock with beta of 1.5 moves 15% when the market moves 10%. A stock with beta of 0.5 moves only 5%.'},
+  {w:'Alpha',c:'Risk',d:'The excess return of an investment above its expected return given its beta. Positive alpha = outperformed the market on a risk-adjusted basis.',ex:'If the market returns 10% and your portfolio (with beta 1.0) returns 13%, your alpha is +3%.'},
+  {w:'Sharpe Ratio',c:'Risk',d:'Measures return per unit of risk. Formula: (Portfolio Return − Risk-Free Rate) ÷ Standard Deviation. Higher = better risk-adjusted performance.',ex:'Portfolio return 12%, risk-free rate 4%, std dev 10%: Sharpe = (12−4)/10 = 0.8. A Sharpe above 1.0 is considered good.'},
+  {w:'Sortino Ratio',c:'Risk',d:'Like the Sharpe Ratio but only penalizes for downside volatility, not total volatility. More relevant for asymmetric return strategies.',ex:'Two portfolios with the same Sharpe may have different Sortinos if one has more upside volatility vs. downside volatility.'},
+  {w:'Max Drawdown',c:'Risk',d:'The largest peak-to-trough decline in portfolio value over a period. Measures worst-case loss experience.',ex:'S&P 500 max drawdown during 2008 financial crisis: −56.8%. It took until March 2013 to recover to the prior high.'},
+  {w:'Value at Risk (VaR)',c:'Risk',d:'The maximum expected loss over a given time period at a specified confidence level.',ex:'A portfolio with 95% daily VaR of $10,000 means there is a 5% chance of losing more than $10,000 in a single day.'},
+  {w:'Systematic Risk',c:'Risk',d:'Market-wide risk that affects all investments and cannot be eliminated through diversification. Also called undiversifiable risk or market risk.',ex:'Recessions, interest rate changes, geopolitical crises — these affect all assets and cannot be diversified away.'},
+  {w:'Unsystematic Risk',c:'Risk',d:'Company or industry-specific risk that can be reduced through diversification. Also called idiosyncratic risk.',ex:'An FDA rejection, a CEO scandal, or a product recall affects only that company. Owning 20+ uncorrelated stocks eliminates most unsystematic risk.'},
+  {w:'Asset Class',c:'Investing',d:'A category of investments with similar characteristics and behavior. Major asset classes: equities, fixed income, real estate, commodities, cash.',ex:'Stocks and bonds respond differently to economic conditions. When rates rise, bonds fall but financial sector stocks may benefit.'},
+  {w:'Equities',c:'Investing',d:'Stocks — ownership shares in companies. Historically the highest-returning asset class over long periods (~10%/yr for US stocks).',ex:'$1 invested in the US stock market in 1926 grew to over $10,000 by 2023 (with dividends reinvested).'},
+  {w:'Fixed Income',c:'Investing',d:'Bonds and other debt instruments that pay regular interest. Lower risk and return than equities. Provide portfolio stability.',ex:'A 10-year Treasury bond pays a fixed coupon rate. If rates rise after you buy, your bond\'s market value falls.'},
+  {w:'Commodities',c:'Investing',d:'Physical goods: gold, oil, agricultural products. Provide inflation hedging and low correlation to stocks and bonds.',ex:'Gold tends to rise during periods of high inflation or financial crisis — diversifying a traditional stock/bond portfolio.'},
+  {w:'Alternative Investments',c:'Investing',d:'Assets outside traditional stocks, bonds, and cash: private equity, hedge funds, real estate, infrastructure, art, cryptocurrencies.',ex:'Yale\'s endowment historically allocated 50%+ to alternatives, achieving superior long-term returns through diversification.'},
+  {w:'Modern Portfolio Theory (MPT)',c:'Investing',d:'A Nobel Prize-winning framework (Markowitz, 1952) showing that diversification can optimize returns for a given level of risk by combining assets with low correlations.',ex:'Combining stocks (high return, high risk) with bonds (lower return, lower risk) creates a portfolio with better risk-adjusted returns than either alone.'},
+  {w:'Efficient Frontier',c:'Investing',d:'The set of portfolios offering the maximum expected return for each level of risk. Portfolios below the frontier are sub-optimal — more risk for the same return.',ex:'A portfolio of 60% stocks/40% bonds may lie near the efficient frontier for moderate risk tolerance. Adding a 5% gold allocation can shift it upward.'},
+  {w:'Correlation',c:'Investing',d:'How two assets move in relation to each other. Range: −1 (perfect inverse) to +1 (perfect same). Low/negative correlation = better diversification.',ex:'US stocks and US bonds historically have correlation near 0 to −0.2. International stocks and US stocks correlate ~0.8 — less diversification benefit.'},
+  {w:'Diversification',c:'Investing',d:'Spreading investments across assets, sectors, geographies, and asset classes to reduce unsystematic risk without sacrificing expected return.',ex:'Owning 20 stocks from different sectors reduces portfolio volatility by ~50% vs. holding one stock. Beyond 30 stocks, incremental benefit diminishes.'},
+  {w:'Asset Allocation',c:'Investing',d:'The strategic division of a portfolio among asset classes. The single most important determinant of long-term portfolio performance.',ex:'Studies show 90%+ of long-term return variation across portfolios is explained by asset allocation — not individual stock selection.'},
+  {w:'Rebalancing',c:'Investing',d:'Periodically restoring a portfolio to target allocations by selling overweight assets and buying underweight ones.',ex:'A 60/40 portfolio drifts to 70/30 after a bull market. Rebalancing sells stocks and buys bonds — enforcing "sell high, buy low" systematically.'},
+  {w:'401(k)',c:'Retirement',d:'Employer-sponsored defined contribution retirement plan. Pre-tax contributions reduce taxable income. Employer match is free money — always capture it fully.',ex:'Contribute $23,500/yr max (2026). At 8%/yr for 30 years, max contributions = $2.8M+ at retirement.'},
+  {w:'Traditional IRA',c:'Retirement',d:'Individual Retirement Account with pre-tax contributions. Tax deduction now, taxed at withdrawal. Best when you expect lower taxes in retirement.',ex:'In the 22% bracket, $7,000 IRA contribution saves $1,540 in taxes this year. Growth is tax-deferred until withdrawal.'},
+  {w:'Roth IRA',c:'Retirement',d:'IRA with after-tax contributions. All growth and qualified withdrawals are permanently tax-free. Best for younger investors with decades of compound growth ahead.',ex:'$7,000/yr in Roth IRA at 8%/yr for 40 years = $1.9M completely tax-free at withdrawal.'},
+  {w:'Required Minimum Distribution',c:'Retirement',d:'The IRS-mandated minimum amount you must withdraw from tax-deferred retirement accounts annually starting at age 73.',ex:'At 73, if your traditional IRA is $1M, your first RMD is approximately $38,000 — all taxed as ordinary income.'},
+  {w:'4% Rule',c:'Retirement',d:'A withdrawal guideline suggesting retirees can withdraw 4% of their portfolio annually, adjusted for inflation, with a high probability of not outliving their money over 30 years.',ex:'$1M portfolio → $40,000/yr withdrawal (4%). Based on historical stock/bond return data from the Trinity Study (1998).'},
+  {w:'Sequence of Returns Risk',c:'Retirement',d:'The danger that negative returns early in retirement can permanently deplete a portfolio, even if long-term average returns are the same.',ex:'Two retirees with identical 30-year average returns: one with bad years first, one with good years first. The first may run out of money 15 years early.'},
+  {w:'Defined Benefit Plan',c:'Retirement',d:'A pension plan where the employer guarantees a specific monthly benefit at retirement, typically based on years of service and final salary.',ex:'Teacher pension: 2% × 30 years × $80,000 final salary = $48,000/yr guaranteed for life. Employer bears all investment risk.'},
+  {w:'Behavioral Bias',c:'Behavioral',d:'A systematic pattern of deviation from rationality in financial decision-making. Biases cause investors to make suboptimal decisions consistently.',ex:'During the 2020 COVID crash, many investors sold at the bottom due to panic — missing the 100% recovery that followed in 12 months.'},
+  {w:'Loss Aversion',c:'Behavioral',d:'The tendency to feel the pain of a loss roughly 2× more intensely than the pleasure of an equivalent gain. Causes investors to hold losers too long and sell winners too early.',ex:'You feel worse losing $1,000 than you feel good gaining $1,000. This asymmetry leads to holding losing investments hoping to break even, while selling winners prematurely.'},
+  {w:'Overconfidence Bias',c:'Behavioral',d:'The tendency to overestimate one\'s own knowledge, skills, and accuracy of predictions. The most common and damaging bias in investing.',ex:'Studies show most investors believe they are above-average stock pickers. In reality, 90%+ of active managers underperform the index over 15 years.'},
+  {w:'Anchoring',c:'Behavioral',d:'Over-relying on the first piece of information encountered when making decisions. Investors anchor to purchase price, refusing to sell even when fundamentals have changed.',ex:'You bought a stock at $100. It\'s now at $60 and the business is deteriorating. You refuse to sell because you\'re "anchored" to $100 — waiting to break even.'},
+  {w:'Herd Mentality',c:'Behavioral',d:'Following the crowd rather than conducting independent analysis. Creates asset bubbles (buying at tops) and crashes (selling at bottoms).',ex:'FOMO (fear of missing out) drove retail investors to buy meme stocks at all-time highs in 2021, months after the institutional money had already entered — and exited.'},
+  {w:'Recency Bias',c:'Behavioral',d:'Overweighting recent events when forecasting future outcomes. After a bull market, investors expect it to continue. After a crash, they expect more losses.',ex:'In 2021, investors poured money into tech funds after a decade of outperformance. In 2022, tech dropped 40%. Recency bias caused them to buy high.'},
+  {w:'Mental Accounting',c:'Behavioral',d:'Treating money differently based on its source or designated purpose, leading to irrational decisions.',ex:'Spending a tax refund frivolously while paying down debt with regular income — even though a dollar is a dollar regardless of source.'},
+  {w:'Confirmation Bias',c:'Behavioral',d:'Seeking out information that confirms existing beliefs while ignoring contradictory evidence.',ex:'An investor bullish on Tesla only reads positive Tesla news and dismisses critical analyst reports — reinforcing a potentially flawed thesis.'},
+  {w:'Disposition Effect',c:'Behavioral',d:'The tendency to sell winning investments too early and hold losing investments too long. A direct result of loss aversion.',ex:'Selling Apple after a 10% gain but holding a struggling small-cap for years hoping to recover — the opposite of "let winners run, cut losers."'},
+  {w:'Emergency Fund',c:'Personal Finance',d:'3–6 months of living expenses held in a liquid, low-risk account. The non-negotiable foundation of all financial planning.',ex:'Monthly expenses: $4,000. Emergency fund target: $12,000–$24,000 in a high-yield savings account. Prevents forced investment liquidation during crises.'},
+  {w:'50/30/20 Rule',c:'Personal Finance',d:'A budgeting framework: 50% of net income to needs, 30% to wants, 20% to savings and debt repayment.',ex:'Net income $5,000/mo: $2,500 needs (rent, food, utilities), $1,500 wants (dining, entertainment), $1,000 savings/investments.'},
+  {w:'Net Worth',c:'Personal Finance',d:'Total assets minus total liabilities. The definitive measure of financial health. Growing net worth = building wealth.',ex:'Assets: $250k home equity + $80k retirement accounts + $15k cash = $345k. Liabilities: $20k car loan + $8k credit cards = $28k. Net worth = $317k.'},
+  {w:'Compound Growth Rate (CAGR)',c:'Personal Finance',d:'The mean annual growth rate of an investment over a specified time period assuming growth compounds.',ex:'Portfolio grew from $50,000 to $120,000 over 8 years. CAGR = (120,000/50,000)^(1/8) − 1 = 11.5%/yr.'},
+  {w:'Dollar-Cost Averaging',c:'Personal Finance',d:'Investing a fixed dollar amount at regular intervals regardless of price. Reduces timing risk and emotional decision-making.',ex:'Investing $500/mo into VOO: in months when price is low, you buy more shares. In high months, fewer. Long-term, you average into a favorable cost basis.'},
+  {w:'Liquidity',c:'Personal Finance',d:'How quickly and easily an asset can be converted to cash without significant loss of value.',ex:'Cash: perfectly liquid. US Treasury bonds: highly liquid. Real estate: illiquid — may take months to sell and transaction costs are high.'},
+  {w:'Opportunity Cost',c:'Personal Finance',d:'The value of the next-best alternative foregone when making a financial decision.',ex:'Paying off a 4% mortgage early instead of investing in the stock market (historical 10% return) has an opportunity cost of ~6%/yr.'},
+  {w:'High-Yield Savings Account',c:'Personal Finance',d:'A savings account offering significantly above-average interest rates, typically from online banks. Best for emergency funds and short-term savings.',ex:'Traditional bank savings: 0.01–0.05% APY. High-yield accounts (Ally, Marcus, SoFi): 4.5–5.5% APY — 100x more interest on the same balance.'},
+  {w:'Expense Ratio',c:'Funds',d:'The annual fee charged by a fund as a percentage of assets under management. Directly reduces your returns every year.',ex:'$100,000 in a fund with 1% expense ratio loses $1,000/yr to fees. The same in VOO (0.03%) loses only $30. The difference compounds to $100,000+ over 30 years.'},
+  {w:'Index Fund',c:'Funds',d:'A passively managed fund that tracks a market index. Lower costs, broad diversification, and historically outperforms most active managers.',ex:'S&P 500 index fund: you own proportional shares of all 500 largest US companies in one purchase. Expense ratios as low as 0.03%.'},
+  {w:'Active Management',c:'Funds',d:'A fund strategy where a manager selects securities attempting to outperform a benchmark. Higher costs; evidence shows most fail to beat the index long-term.',ex:'The average actively managed US large-cap fund charges 0.8–1.5%/yr vs. 0.03% for an index fund. Over 15 years, 88% underperform the S&P 500.'},
+  {w:'Target-Date Fund',c:'Funds',d:'A fund that automatically adjusts its asset allocation toward more conservative holdings as a specified target retirement date approaches.',ex:'A 2055 Target Date Fund holds ~90% stocks, 10% bonds today. By 2055, it will shift to ~50% stocks, 50% bonds — automatically rebalancing as you age.'},
+];
+
+const TIPS=[
+  {l:'Rule of 72',t:'Divide 72 by your annual return rate to estimate how long it takes to double your money. At 8%: 72÷8 = 9 years to double.'},
+  {l:'Inflation Impact',t:'At 3% inflation, money loses half its purchasing power in 24 years. Your investments must beat inflation or you are losing real wealth.'},
+  {l:'The Three-Fund Portfolio',t:'Total US Market + Total International + Total Bond Market. Three funds. Infinite diversification. Used by millions of long-term investors successfully.'},
+  {l:'Sharpe Ratio Benchmark',t:'A Sharpe Ratio above 1.0 is good. Above 2.0 is excellent. Below 0.5 suggests poor risk-adjusted returns. Compare funds on Sharpe, not just raw returns.'},
+  {l:'Loss Aversion Math',t:'Losing 50% of your portfolio requires a 100% gain to recover. This asymmetry is why capital preservation is the first rule of portfolio management.'},
+  {l:'Asset Allocation by Age',t:'A classic rule: bond allocation ≈ your age (60 years old = 60% bonds, 40% stocks). Modern guidance is more aggressive — many use 110 minus age for stocks.'},
+  {l:'Roth vs. Traditional',t:'Choose Roth if you expect higher taxes in retirement (younger, lower income now). Choose Traditional if you expect lower taxes in retirement (peak earning years now).'},
+  {l:'The 4% Rule',t:'Retire with 25× your annual expenses. Spending $60,000/yr = need $1,500,000 portfolio. Withdraw 4% annually with high probability of 30-year sustainability.'},
+  {l:'Correlation Insight',t:'Adding an asset with correlation < 0.5 to your portfolio reduces risk. Gold (correlation ~0.0 to stocks) is one of the most effective diversifiers available.'},
+  {l:'Behavioral Defense',t:'Write an Investment Policy Statement (IPS). When markets crash, your IPS governs decisions — not fear. Pre-commitment eliminates panic selling.'},
+  {l:'Emergency Fund First',t:'No investment beats the guaranteed return of having a 3–6 month emergency fund. Without it, any market downturn can force liquidation at the worst time.'},
+  {l:'Expense Ratio Compounding',t:'$100,000 at 8%/yr for 30 years: 0.03% expense ratio → $993,000. 1.0% expense ratio → $742,000. The fee difference = $251,000 lost to costs.'},
+];
+
+const LESSONS=[
+  {
+    unit:'Unit 1 — Financial Theory',title:'The Time Value of Money',
+    subtitle:'The single most important concept in all of finance — explained from scratch so it truly makes sense.',
+    terms:[{word:'Present Value',def:'What a future amount is worth today'},{word:'Future Value',def:'What money today will grow to'},{word:'Compound Interest',def:'Interest earned on interest — the foundation of wealth'},{word:'Discount Rate',def:'The rate used to value future cash flows today'}],
+    content:`<h3>Let's Start With a Simple Question</h3>
+<p>If someone offered you a choice — receive $1,000 today, or receive $1,000 exactly one year from now — which would you choose?</p>
+<p>Most people instinctively say "today." And they are right. But do you know <em>why</em> they are right? It is not just because having money sooner feels better. There are three specific, concrete reasons — and understanding them is the foundation of all financial knowledge:</p>
+<ul>
+<li><strong>Reason 1 — Investment potential.</strong> Money you have today can be invested immediately. If you invest $1,000 today at 8%, you have $1,080 in a year. If you wait for the $1,000 a year from now, you still have $1,000. You lost $80 of potential growth.</li>
+<li><strong>Reason 2 — Inflation.</strong> Everything gets more expensive over time. $1,000 today might buy 200 bags of groceries. In one year, at 3% inflation, those same groceries cost $1,030. Your $1,000 received next year buys slightly less than it would today.</li>
+<li><strong>Reason 3 — Risk.</strong> A promise of future money carries uncertainty. The person might not pay. The company might go bankrupt. Certainty today is worth more than a promise of the future.</li>
+</ul>
+<p>This idea — that <strong>money today is worth more than the same amount in the future</strong> — is called the <em>Time Value of Money (TVM)</em>. It is the single most fundamental concept in all of finance. Every other financial concept — investing, loans, mortgages, retirement planning, business valuation — is built on top of it.</p>
+
+<h3>Future Value — What Your Money Grows Into</h3>
+<p>The first question TVM helps you answer is: <em>"If I invest money today, how much will it be worth later?"</em></p>
+<p>This is called <strong>Future Value (FV)</strong>. The math is simpler than it looks. Here is the formula broken down step by step:</p>
+<p><strong>FV = PV × (1 + r)ⁿ</strong></p>
+<p>Where: <strong>PV</strong> = the amount you are starting with (Present Value), <strong>r</strong> = the annual return rate as a decimal (so 8% = 0.08), <strong>n</strong> = number of years.</p>
+<p>The <strong>(1 + r)ⁿ</strong> part is the growth multiplier. It answers "how many times does my money multiply?" Every year you earn r%, and that compounds on top of the prior year's total.</p>
+<div class="box eg"><div class="blabel">📊 Step-by-Step Future Value Example</div><p>You invest $5,000 today at 7% per year for 20 years. How much do you have?<br/><br/>Step 1: Write the formula — FV = $5,000 × (1.07)²⁰<br/>Step 2: Calculate (1.07)²⁰ — this equals approximately 3.87 (your money nearly quadruples)<br/>Step 3: Multiply — FV = $5,000 × 3.87 = <strong>$19,350</strong><br/><br/>You put in $5,000 once. You earned $14,350 in growth — without ever adding another dollar. That is the power of time and consistent returns working together.</p></div>
+
+<h3>Present Value — Working Backwards From the Future</h3>
+<p>Now the reverse question: <em>"How much is a future payment worth to me today?"</em> This is called <strong>Present Value (PV)</strong>. You are essentially asking: "If I need to have $X in the future, how much do I need to invest today?"</p>
+<p>Or from the other direction: "If someone promises me $X in the future, what is that promise actually worth to me right now?"</p>
+<p><strong>PV = FV ÷ (1 + r)ⁿ</strong></p>
+<p>You are doing the opposite operation — instead of multiplying to grow money forward in time, you divide to shrink it back to today's value. This process is called <strong>discounting</strong>, and the rate you use is called the <strong>discount rate</strong>.</p>
+<div class="box eg"><div class="blabel">📊 Present Value — Two Practical Examples</div><p><strong>Example 1 — Is this investment worth it?</strong><br/>Someone offers to pay you $30,000 in 8 years in exchange for $20,000 today. Your discount rate (what you could earn elsewhere) is 6%.<br/>PV of that $30,000 = $30,000 ÷ (1.06)⁸ = $30,000 ÷ 1.594 = <strong>$18,820</strong><br/>That future $30,000 is only worth $18,820 today. You are being asked to pay $20,000 for something worth $18,820 — a bad deal. Walk away.<br/><br/><strong>Example 2 — Is this lottery worth taking?</strong><br/>A lottery offers $100,000 paid in a lump sum today OR $150,000 paid over 10 years. Your discount rate is 7%.<br/>PV of $150,000 spread over 10 years (annuity) ≈ $105,000<br/>The $150,000 future payments are worth about $105,000 today. The lump sum of $100,000 is slightly worse — the installment plan wins here.</p></div>
+
+<h3>Compound Interest — Why Einstein Called It the Eighth Wonder</h3>
+<p>Here is the most important thing to understand about compounding: <strong>your interest earns interest</strong>. Every single dollar you have earned in past returns is now working alongside your original money to earn more returns.</p>
+<p>Think of it this way. You invest $1,000 at 10% per year:</p>
+<ul>
+<li><strong>Year 1:</strong> You earn 10% on $1,000 = $100. Total: $1,100.</li>
+<li><strong>Year 2:</strong> You earn 10% on $1,100 = $110. Total: $1,210. Notice — you earned $10 more this year than last year, without doing anything differently. That extra $10 is your first taste of compound interest.</li>
+<li><strong>Year 3:</strong> 10% on $1,210 = $121. Total: $1,331.</li>
+<li><strong>Year 10:</strong> Total grows to $2,594 — 2.6× your original investment.</li>
+<li><strong>Year 30:</strong> Total grows to $17,449 — 17.4× your original. Without ever adding a single dollar more.</li>
+</ul>
+<div class="box eg"><div class="blabel">📊 Simple Interest vs. Compound Interest — The Dramatic Difference</div><p>Both earn 8% per year on a $10,000 investment for 30 years.<br/><br/><strong>Simple interest</strong> (interest only on the original $10,000): $10,000 + ($800 × 30) = <strong>$34,000</strong><br/><strong>Compound interest</strong> (interest on everything including past interest): $10,000 × (1.08)³⁰ = <strong>$100,627</strong><br/><br/>The difference: <strong>$66,627</strong>. That is six times your original investment — generated purely by the mathematical snowball effect of compounding over time. Not from working harder. Not from taking more risk. Just from time.</p></div>
+
+<h3>The Rule of 72 — A Mental Shortcut Every Investor Needs</h3>
+<p>You do not need a calculator to estimate how long it takes to double your money. The <strong>Rule of 72</strong> says: divide the number 72 by your annual return rate, and the result tells you approximately how many years it takes to double.</p>
+<p><strong>Years to double = 72 ÷ Annual Return Rate</strong></p>
+<div class="tg">
+<div class="tc"><div class="tw">High-yield savings (4%)</div><div class="td">72 ÷ 4 = 18 years to double. Slow but safe.</div></div>
+<div class="tc"><div class="tw">Conservative portfolio (6%)</div><div class="td">72 ÷ 6 = 12 years to double.</div></div>
+<div class="tc"><div class="tw">Balanced portfolio (8%)</div><div class="td">72 ÷ 8 = 9 years to double.</div></div>
+<div class="tc"><div class="tw">S&P 500 historical avg (10%)</div><div class="td">72 ÷ 10 = 7.2 years to double.</div></div>
+</div>
+<p>This rule also works in reverse to understand the cost of debt. A credit card at 24% APR: 72 ÷ 24 = 3 years. Your debt doubles every 3 years if you only make minimum payments. This is why high-interest debt is financially devastating.</p>
+
+<h3>Inflation — The Invisible Tax on Your Savings</h3>
+<p>Inflation is the rate at which prices rise over time. At 3% annual inflation, something that costs $100 today will cost $103 next year, $106.09 the year after, and so on. Over 24 years — using the Rule of 72 (72 ÷ 3 = 24) — that same item costs $200.</p>
+<p>This means <strong>money sitting in a regular savings account earning 0.5% interest while inflation runs at 3% is actually losing value</strong>. Yes, your balance number is growing — but each dollar buys less. You are getting poorer while feeling like you are saving.</p>
+<p>The fix: understand the difference between <strong>nominal return</strong> (what your statement shows) and <strong>real return</strong> (what actually matters — how much more purchasing power you have).</p>
+<p><strong>Real Return ≈ Nominal Return − Inflation Rate</strong></p>
+<div class="box warn"><div class="blabel">⚠️ The Hidden Cost of "Safe" Savings</div><p>Your savings account earns 0.5%/yr. Inflation is 3%/yr.<br/>Real return = 0.5% − 3% = <strong>−2.5% per year</strong><br/>You are losing 2.5% of your purchasing power annually. After 10 years, your $10,000 balance is nominally the same — but it only buys what $7,800 would buy today.<br/><br/>This is why simply "not spending" is not the same as building wealth. Your money must grow faster than inflation.</p></div>
+
+<h3>Why Starting Early Is the Single Most Powerful Financial Decision</h3>
+<p>Nothing in finance illustrates TVM more powerfully than comparing two investors who save the same total amount but start at different ages:</p>
+<div class="box eg"><div class="blabel">📊 The Cost of Waiting — Two Investors, Same Total Contribution</div><p><strong>Investor A (starts at 22):</strong> Invests $5,000/yr for 10 years ($50,000 total), then stops completely. Never contributes another dollar. Earns 8%/yr until age 65.<br/>Portfolio at 65: <strong>$787,000</strong><br/><br/><strong>Investor B (starts at 32):</strong> Invests $5,000/yr for 33 years ($165,000 total — 3.3× more money). Earns the same 8%/yr until age 65.<br/>Portfolio at 65: <strong>$731,000</strong><br/><br/>Investor A contributed $115,000 LESS than Investor B but ends up with $56,000 MORE. Those 10 extra years of compounding at the beginning are worth more than three decades of contributions later. Time is the most valuable asset in investing — and unlike money, it cannot be recovered once spent.</p></div>
+<div class="box tip"><div class="blabel">🌸 What This Means For You</div><p>Every single year you delay investing has a permanent cost. Not a temporary cost you can make up later — a permanent, irreversible cost because those early compounding years are gone forever. The best time to start investing was yesterday. The second best time is today. Do not let perfect be the enemy of good — even $50/month started now is dramatically better than $500/month started 10 years from now.</p></div>`,
+    quiz:[
+      {q:'You will receive $20,000 in 5 years. At a 6% discount rate, what is its present value approximately?',opts:['$20,000','$15,000','$26,764','$17,800'],ans:1,ex:'PV = $20,000 ÷ (1.06)⁵ = $20,000 ÷ 1.338 = ~$14,945. Future money is worth significantly less today when discounted at a meaningful rate.'},
+      {q:'What does the Rule of 72 tell you?',opts:['The optimal stock-to-bond ratio at age 72','Divide 72 by your return rate to estimate years to double your money','The maximum percentage to allocate to any single investment','72% of portfolios outperform the market'],ans:1,ex:'Rule of 72: years to double ≈ 72 ÷ annual return rate. At 8%: 72÷8 = 9 years. At 6%: 72÷6 = 12 years. A fast, practical mental calculation for assessing investment growth.'},
+      {q:'Your investment returns 10% annually but inflation is 4%. What is your real return?',opts:['14%','10%','6%','4%'],ans:2,ex:'Real return ≈ Nominal return − Inflation = 10% − 4% = 6%. This is your true increase in purchasing power. Nominal returns include inflation and overstate actual wealth growth.'},
+    ]
+  },
+  {
+    unit:'Unit 1 — Financial Theory',title:'Risk, Return & How to Measure Both',
+    subtitle:'The fundamental relationship between risk and return — and the tools professionals use to quantify and compare them.',
+    terms:[{word:'Standard Deviation',def:'How much returns fluctuate — primary measure of volatility'},{word:'Sharpe Ratio',def:'Return per unit of risk — the gold standard metric'},{word:'Beta',def:'Sensitivity of a stock to market movements'},{word:'Systematic vs. Unsystematic Risk',def:'Market-wide risk vs. company-specific risk'}],
+    content:`<h3>What Does "Risk" Actually Mean?</h3>
+<p>When most people hear the word "risk" in investing, they think it means "I might lose money." That is partly right — but the precise financial definition is more nuanced and actually more useful: <strong>risk is the possibility that your actual return will be different from your expected return.</strong></p>
+<p>Notice that definition includes both directions. Your return could be worse than expected (you lose money) or better than expected (you make more than you thought). Risk is uncertainty in both directions, not just downside. This distinction matters because it changes how we measure and manage it.</p>
+<h3>The Risk-Return Tradeoff — The Most Important Rule in Investing</h3>
+<p>Here is the most fundamental rule in all of investing: <strong>higher potential returns always require accepting higher risk.</strong> There are no exceptions. If someone offers you an investment with high returns and no risk, they are either lying or you are misunderstanding something.</p>
+<p>Why must this be true? Because if a high-return, low-risk investment existed, every investor in the world would rush to buy it, driving its price up until the return dropped to a level that reflected its actual risk. Markets are competitive — free money gets competed away instantly.</p>
+<div class="tg">
+<div class="tc"><div class="tw">US Treasury Bills (Safest)</div><div class="td">~4–5% return. Near-zero risk — backed by the US government. You will almost certainly get exactly what you expect. That certainty costs you: lower return.</div></div>
+<div class="tc"><div class="tw">Investment-Grade Bonds</div><div class="td">~4–6% return. Low risk. Occasionally companies default on bonds. You earn slightly more than T-bills as compensation for that small default risk.</div></div>
+<div class="tc"><div class="tw">US Large-Cap Stocks (S&P 500)</div><div class="td">~10% historical average return. Significant risk — can lose 50%+ in a severe recession. You earn more because you accept the possibility of large losses.</div></div>
+<div class="tc"><div class="tw">Small-Cap / Emerging Market Stocks</div><div class="td">~12–14% historically. High risk — more volatility, less liquidity, can lose 70%+. Higher expected return compensates for greater uncertainty.</div></div>
+</div>
+
+<h3>Standard Deviation — Putting a Number on Uncertainty</h3>
+<p>Standard deviation is the primary mathematical tool for measuring investment risk. In plain terms, it measures <strong>how far actual returns typically stray from the average return</strong>. A high standard deviation means the investment's returns are all over the place — unpredictable. A low standard deviation means returns cluster close to the average — predictable.</p>
+<p>Think of it like a restaurant. Restaurant A serves food that is always 7/10 — consistent, predictable. Restaurant B is sometimes a 10/10 experience and sometimes a 2/10 disaster — high variance. Restaurant A has low "standard deviation." Restaurant B has high standard deviation. Which you prefer depends on how much uncertainty you can tolerate.</p>
+<div class="box eg"><div class="blabel">📊 Understanding S&P 500 Standard Deviation</div><p>S&P 500 historical average annual return: ~10%. Standard deviation: ~15%.<br/><br/>What this means practically:<br/>• About 68% of years, returns fall between <strong>−5% and +25%</strong> (one std dev each side of 10%)<br/>• About 95% of years, returns fall between <strong>−20% and +40%</strong> (two std devs)<br/>• About 99.7% of years, returns fall between −35% and +55%<br/><br/>The rare years outside these ranges are the crashes (2008: −38%) and booms (1995: +37%) that make headlines. They are statistically unusual — but they happen, and you must be mentally and financially prepared for them.</p></div>
+
+<h3>Beta — How Sensitive Is This Investment to Market Moves?</h3>
+<p>Beta measures how much a specific stock moves relative to the overall market. The market itself has a beta of 1.0 by definition. Every individual stock is measured against that baseline.</p>
+<p>Think of beta like a volume multiplier:</p>
+<ul>
+<li><strong>Beta = 1.0:</strong> The stock moves exactly with the market. Market up 10% → stock up 10%. Market down 15% → stock down 15%.</li>
+<li><strong>Beta = 1.5 (high beta):</strong> The stock amplifies market moves. Market up 10% → stock up 15%. Market down 10% → stock down 15%. More volatile, potentially more reward, definitely more risk.</li>
+<li><strong>Beta = 0.5 (low beta):</strong> The stock dampens market moves. Market up 10% → stock only up 5%. Market down 10% → stock only down 5%. More stable, less dramatic in both directions.</li>
+<li><strong>Negative beta (rare):</strong> Moves opposite to the market. Gold sometimes behaves this way — when stocks crash, gold rises. Useful as a hedge.</li>
+</ul>
+<div class="box eg"><div class="blabel">📊 Beta in Real Life</div><p>Utility companies (electricity, water) typically have betas of 0.3–0.6 — they are boring, stable businesses whose revenue barely changes in recessions. People still pay their electricity bill even when the economy is bad.<br/><br/>High-growth tech stocks often have betas of 1.5–2.5 — when the market is euphoric, they soar. When the market crashes, they collapse harder than everything else.<br/><br/>This is why a portfolio of mostly utility stocks feels more stable than one full of NVIDIA and Tesla. Lower beta = smoother ride, but also less upside.</p></div>
+
+<h3>The Sharpe Ratio — Comparing Investments Fairly</h3>
+<p>Here is a common mistake beginners make: comparing two investments purely by their returns. "Portfolio A returned 15%, Portfolio B returned 11% — obviously A is better." Not necessarily. What if Portfolio A took on 3× as much risk to get that 15%? Is the extra return worth the extra risk?</p>
+<p>The <strong>Sharpe Ratio</strong> solves this by measuring how much return you are earning <em>per unit of risk</em>. Higher Sharpe = more return for each unit of risk you accepted. It is the fairest way to compare any two investments.</p>
+<p><strong>Sharpe Ratio = (Your Return − Risk-Free Rate) ÷ Standard Deviation</strong></p>
+<p>Breaking this down: you subtract the risk-free rate (what you could earn in T-bills with zero risk) to find your <em>excess return</em> — the return you earned beyond the guaranteed safe option. Then you divide by standard deviation to see how much volatility you accepted to earn that excess return.</p>
+<div class="box eg"><div class="blabel">📊 Sharpe Ratio — Step by Step Comparison</div><p>Risk-free rate (T-bills): 4%<br/><br/><strong>Portfolio A:</strong> 16% return, 25% standard deviation<br/>Excess return = 16% − 4% = 12%<br/>Sharpe = 12 ÷ 25 = <strong>0.48</strong> — you got 0.48% of excess return per 1% of risk taken<br/><br/><strong>Portfolio B:</strong> 10% return, 8% standard deviation<br/>Excess return = 10% − 4% = 6%<br/>Sharpe = 6 ÷ 8 = <strong>0.75</strong> — you got 0.75% of excess return per 1% of risk taken<br/><br/>Portfolio B wins on a risk-adjusted basis even though its raw return is 6% lower. You are being paid more per unit of risk. A Sharpe above 1.0 is considered excellent. Above 2.0 is exceptional.</p></div>
+
+<h3>Two Types of Risk — One You're Paid For, One You're Not</h3>
+<p>Not all investment risk is the same. There are two fundamentally different types, and understanding the difference changes how you build a portfolio.</p>
+<p><strong>Systematic risk</strong> (also called market risk or undiversifiable risk) is risk that affects the entire market simultaneously. A recession, rising interest rates, a pandemic, a financial crisis — these hurt almost every investment at the same time. You cannot escape this risk by owning more stocks. It is built into the act of investing in the market. The good news: the market rewards you for bearing it through higher expected returns.</p>
+<p><strong>Unsystematic risk</strong> (also called idiosyncratic risk or specific risk) is risk unique to a single company or industry. Apple releases a bad product. A CEO commits fraud. The FDA rejects a drug. A supply chain disruption hits one sector. This risk is not shared across the market — it is concentrated in specific holdings.</p>
+<div class="box info"><div class="blabel">📌 The Critical Insight</div><p>Because unsystematic risk is <em>diversifiable</em> — you can eliminate it for free simply by owning many different investments — the market does not compensate you for bearing it. Why would it pay you extra for risk you could have eliminated?<br/><br/>This means owning just one stock exposes you to massive unsystematic risk with <em>no extra expected reward</em>. You are taking a risk you are not being paid for. Owning 30+ uncorrelated stocks eliminates roughly 90% of unsystematic risk while maintaining your full expected return. This is the core argument for diversification.</p></div>
+<div class="box tip"><div class="blabel">🌸 How to Use This Knowledge</div><p>When evaluating any investment, ask three questions: (1) What return does it offer? (2) What is its standard deviation — how much volatility must I accept? (3) What is the Sharpe Ratio — am I being fairly compensated for that volatility? An investment with a higher Sharpe Ratio than an alternative is objectively better on a risk-adjusted basis, even if its raw return looks lower.</p></div>`,
+    quiz:[
+      {q:'Two funds: Fund A returns 14% with 22% std dev. Fund B returns 9% with 6% std dev. Risk-free rate is 4%. Which has the superior Sharpe Ratio?',opts:['Fund A: (14-4)/22 = 0.45','Fund B: (9-4)/6 = 0.83 — Fund B wins','They are equal','Cannot be determined from this data'],ans:1,ex:'Fund A Sharpe: (14−4)/22 = 0.45. Fund B Sharpe: (9−4)/6 = 0.83. Fund B delivers far more return per unit of risk — the superior investment despite lower raw returns.'},
+      {q:'Which type of risk can be eliminated through diversification?',opts:['Systematic risk','Market risk','Unsystematic (idiosyncratic) risk','Interest rate risk'],ans:2,ex:'Unsystematic risk is company or industry-specific. Holding 20–30 uncorrelated stocks eliminates ~90% of it. Systematic risk (market-wide) cannot be diversified away and is compensated with higher expected returns.'},
+      {q:'A stock has a beta of 1.8. The market drops 10%. What do you expect from this stock?',opts:['It drops 10%','It drops 18%','It drops 1.8%','It rises because beta > 1'],ans:1,ex:'Beta of 1.8 means the stock moves 1.8× the market. Market drops 10% → stock drops approximately 18%. High-beta stocks amplify both gains and losses relative to the market.'},
+    ]
+  },
+  {
+    unit:'Unit 2 — Behavioral Finance',title:'Cognitive Biases That Destroy Wealth',
+    subtitle:'The psychological traps that cause even intelligent investors to make systematically poor financial decisions — and how to defend against them.',
+    terms:[{word:'Loss Aversion',def:'Pain of loss felt 2× more than equivalent gain'},{word:'Overconfidence Bias',def:'Overestimating your own investment skill'},{word:'Anchoring',def:'Over-relying on the first information received'},{word:'Disposition Effect',def:'Selling winners too early, holding losers too long'}],
+    content:`<h3>Your Brain Is Working Against You — And It Does Not Know It</h3>
+<p>Here is an uncomfortable truth: the human brain was not designed to make good financial decisions. It was designed by evolution to survive on the African savanna — to avoid predators, find food, and stick with the social group. Those survival instincts actively sabotage rational investing.</p>
+<p>Behavioral finance is the field that studies exactly how and why human psychology leads us to make systematically poor financial decisions. It was largely pioneered by psychologists Daniel Kahneman and Amos Tversky, whose work was so groundbreaking that Kahneman received the Nobel Prize in Economics in 2002 — despite being a psychologist, not an economist. Their core finding: humans are not the rational calculating machines that traditional economics assumed. We are predictably, consistently irrational in specific ways — and understanding those patterns gives you a huge edge.</p>
+<p>Below are the most damaging biases with concrete explanations of how each one shows up and what to do about it.</p>
+
+<h3>Bias 1: Loss Aversion — Pain Hits Harder Than Pleasure</h3>
+<p>Kahneman and Tversky's research found that <strong>the pain of losing $1,000 feels approximately twice as intense as the pleasure of gaining $1,000.</strong> This seems like a small quirk, but it has enormous financial consequences.</p>
+<p>To illustrate: imagine I flip a fair coin. Heads you win $150, tails you lose $100. That is an objectively good bet — you stand to gain more than you can lose. But most people refuse to take it. Why? Because the prospect of losing $100 looms larger psychologically than the prospect of gaining $150, even though the math clearly favors taking the bet.</p>
+<p>In investing, loss aversion shows up in three predictable and costly ways:</p>
+<ul>
+<li><strong>Holding losers too long:</strong> You buy a stock at $100. It falls to $60. The fundamentals have deteriorated — the smart move is to sell and redeploy the $60 into something better. But selling means admitting the loss is real, and that feels terrible. So you hold, telling yourself "it will come back." Meanwhile, better opportunities pass you by.</li>
+<li><strong>Selling winners too early:</strong> You buy at $50 and it rises to $80. You are up 60% — fantastic! But now you are terrified of the gain being "taken away." You sell. The stock goes to $200. You left most of the profit on the table because the fear of losing the gain outweighed the rational decision to let it run.</li>
+<li><strong>Panic selling during crashes:</strong> This is the most destructive. When the market drops 30%, it does not just feel painful — it is absolutely terrifying. The instinct to stop the bleeding by selling is almost overwhelming. But selling at the bottom locks in permanent losses. Markets recover. Panic sellers miss the recovery.</li>
+</ul>
+<div class="box eg"><div class="blabel">📊 The Cost of Loss Aversion — COVID Crash 2020</div><p>Between February 19 and March 23, 2020, the S&P 500 fell 34% in just 33 days. The financial news was apocalyptic. Millions of investors — particularly those who had never lived through a crash before — sold their entire portfolios to "stop the bleeding."<br/><br/>What happened next: the market fully recovered in exactly 5 months. By August 2020, it was back to all-time highs.<br/><br/>The investor who held $100,000 through the crash had $100,000+ by August. The investor who sold at the bottom had roughly $66,000 — and if they waited until "it felt safe" to reinvest, they missed most of the recovery and permanently locked in a $34,000 loss. Pure loss aversion. Catastrophic outcome.</p></div>
+
+<h3>Bias 2: Overconfidence — Everyone Thinks They're Above Average</h3>
+<p>Overconfidence is the most widespread bias in investing. Studies consistently find that over 70% of investors believe they are above-average stock pickers. Mathematically, this is impossible — only 50% can be above average. But we all believe we are in the top half.</p>
+<p>Here is why overconfidence is so dangerous: it causes you to take actions that have negative expected value while feeling certain they are good ideas.</p>
+<ul>
+<li><strong>Excessive trading:</strong> Overconfident investors trade more frequently because they believe they know when to buy and sell. Each trade has costs — commissions, bid-ask spread, taxes on gains. Studies show that the most active traders underperform the least active traders by roughly 6–7% per year. Their confidence costs them dearly.</li>
+<li><strong>Under-diversification:</strong> "I know this company is going to crush it" leads to concentrating too much of a portfolio in one or two stocks. When they are wrong — and eventually everyone is wrong — the loss is catastrophic.</li>
+<li><strong>Confusing luck with skill:</strong> If your first five trades all made money, your brain says "I'm good at this." In reality, with only five trades, it is statistically likely that even a random coin flip would produce that result. Beginners in bull markets almost always make money — not because they are skilled, but because everything is going up. The bear market is when the difference between skill and luck becomes clear.</li>
+</ul>
+<div class="box warn"><div class="blabel">⚠️ The Professional Evidence Against Overconfidence</div><p>If overconfidence is a problem for individual investors, consider this: professional fund managers with entire teams of analysts, access to company management, proprietary data, and decades of experience still fail to beat the S&P 500 index over 15 years in 88% of cases (SPIVA 2024 data).<br/><br/>If 88% of highly paid professionals with every possible advantage cannot consistently beat the market, what are the odds that an individual investor doing part-time research outperforms? This is the strongest possible argument for investing in index funds and accepting market returns rather than attempting to beat the market through individual stock selection.</p></div>
+
+<h3>Bias 3: Anchoring — Stuck on the Wrong Number</h3>
+<p>Anchoring is when your brain fixates on a specific number as a reference point and refuses to update its thinking appropriately when circumstances change. The most common anchor in investing is your <strong>purchase price</strong>.</p>
+<p>Here is the key insight: <strong>your purchase price is completely irrelevant to what you should do today.</strong> The market does not know or care what you paid. The stock does not "know" it needs to recover to your entry price. The only question that ever matters is: given everything I know right now, is this the best place for this money?</p>
+<div class="box eg"><div class="blabel">📊 Anchoring in Practice</div><p>You bought a biotech stock at $120 because you believed in their drug pipeline. The FDA rejected their main drug. Competitors announced superior products. The stock is now at $55. Every analyst has downgraded it to a sell.<br/><br/>The anchored investor says: "I'll hold until it gets back to $120." This is irrational. The question is not "can it get back to $120?" The question is: "Of all the things I could do with $55 right now, is holding this stock the best option?" If the answer is no — and in this case it clearly is no — then the $120 purchase price is a psychological trap, not a financial consideration.</p></div>
+
+<h3>Bias 4: Herd Mentality — The Crowd Is Usually Wrong at Extremes</h3>
+<p>Herd mentality is the tendency to follow what everyone else is doing rather than thinking independently. In investing, the crowd is often right in the middle of a trend — but almost always wrong at the extremes, precisely when it matters most.</p>
+<p>When everyone is excited and buying (a bull market peak), the crowd says "this is safe, prices keep going up." In reality, this is when valuations are stretched and risk is highest. When everyone is panicking and selling (a bear market trough), the crowd says "it could go to zero." In reality, this is when the best bargains exist and future returns are highest.</p>
+<p>The investor who buys when everyone is euphoric and sells when everyone is panicking is doing the exact opposite of "buy low, sell high." Yet this is what herd mentality produces, reliably, over and over across every market cycle in history.</p>
+
+<h3>Bias 5: Recency Bias — The Recent Past Is Not the Future</h3>
+<p>Recency bias causes people to assume that whatever has been happening recently will continue happening indefinitely. If stocks have gone up for 10 years, recency bias makes us feel like they will go up forever. If they have just crashed, recency bias makes us feel like they will crash forever.</p>
+<p>In practice: after a decade of US tech outperforming all other asset classes (2010–2020), investors poured money into US tech funds at record rates in 2020 and 2021. In 2022, US tech collapsed 40%+. Those investors bought high, driven by recency bias about the prior decade's performance.</p>
+
+<h3>How to Protect Yourself From All of These Biases</h3>
+<p>The most powerful protection is <strong>pre-commitment</strong>: making your financial decisions in advance, in writing, before you are under emotional pressure. This is formalized as an <strong>Investment Policy Statement (IPS)</strong> — a personal document that specifies exactly:</p>
+<ul>
+<li>Your target asset allocation (e.g., 80% stocks, 20% bonds)</li>
+<li>What triggers a rebalance (e.g., any asset class drifts more than 5% from target)</li>
+<li>What conditions would cause you to sell (e.g., fundamental thesis is broken, not just price decline)</li>
+<li>What you will do during a market crash (e.g., hold and continue DCA contributions)</li>
+</ul>
+<p>When you have pre-committed to these rules in a calm, rational state, you do not need to make decisions during a market crash. You consult the document. The rules govern. Your emotions — which will be screaming at you to sell — are structurally overruled.</p>
+<div class="box tip"><div class="blabel">🌸 The Bottom Line on Behavioral Finance</div><p>Knowing about these biases does not make you immune to them. They are deeply wired. Even professional investors who study behavioral finance their entire careers fall victim to these patterns. What knowing about them does is give you one powerful tool: the ability to pause when you feel a strong emotional pull toward a financial decision, ask yourself "which bias might be driving this?", and delay any action until you have answered that question rationally. That pause alone can save you enormous amounts of money over a lifetime.</p></div>`,
+    quiz:[
+      {q:'A stock you bought at $80 is now at $45 and the company\'s fundamentals have materially deteriorated. You refuse to sell because you "want to get back to $80." Which bias is this?',opts:['Overconfidence bias','Loss aversion and anchoring (sunk cost fallacy)','Recency bias','Herd mentality'],ans:1,ex:'This is anchoring (to the $80 purchase price) combined with loss aversion (refusing to accept the realized loss). The $80 is irrelevant — the only question is whether this is the best use of the remaining $45 capital going forward.'},
+      {q:'What is the most effective structural defense against behavioral biases in investing?',opts:['Watching financial news daily to stay informed','A written Investment Policy Statement with pre-defined rules','Checking your portfolio monthly instead of daily','Diversifying across 5 asset classes'],ans:1,ex:'A written IPS with pre-defined rules removes real-time emotional decision-making. When the rules govern — not feelings — biases like panic selling and performance chasing are structurally prevented.'},
+      {q:'After a 10-year bull market in tech stocks, investors rush to buy tech funds expecting continued outperformance. This is:',opts:['Rational analysis based on strong fundamentals','Loss aversion manifesting as overbuying','Recency bias — extrapolating recent performance into the future','Value investing at its best'],ans:2,ex:'Recency bias causes investors to weight recent experience disproportionately. A 10-year track record of outperformance creates the psychological expectation of continued outperformance — precisely when mean reversion becomes more likely.'},
+    ]
+  },
+  {
+    unit:'Unit 3 — Portfolio Theory',title:'Modern Portfolio Theory & Asset Allocation',
+    subtitle:'How to construct a portfolio that maximizes return for a given level of risk — the Nobel Prize-winning science of diversification.',
+    terms:[{word:'Modern Portfolio Theory',def:'Diversification framework optimizing return per unit of risk'},{word:'Efficient Frontier',def:'The optimal set of portfolios — max return per risk level'},{word:'Correlation',def:'How assets move together — lower = better diversification'},{word:'Asset Allocation',def:'The most important determinant of long-term portfolio performance'}],
+    content:`<h3>A Different Way to Think About Portfolios</h3>
+<p>Before 1952, most investors thought about portfolios the same way you might think about buying items at a store: find the best individual items, put them together, and you have a great collection. The best stock + the best stock + the best stock = the best portfolio. Simple.</p>
+<p>Harry Markowitz destroyed this assumption with mathematics. His 1952 paper "Portfolio Selection" — which earned him the Nobel Prize — proved that <strong>a portfolio is not just a collection of individual investments. It is an entity with its own properties, and those properties depend entirely on how the investments interact with each other, not just how good each one is individually.</strong></p>
+<p>Two investments that are each risky on their own can be combined to create a portfolio that is less risky than either one alone — without reducing expected returns. This is the "free lunch" of diversification, and it is the foundation of everything in modern portfolio management.</p>
+<h3>Correlation — The Engine of Diversification</h3>
+<p>The diversification benefit depends entirely on the <strong>correlation</strong> between assets. Correlation ranges from −1 (perfect inverse relationship) to +1 (perfect positive relationship):</p>
+<div class="tg">
+<div class="tc"><div class="tw">Correlation = +1.0</div><div class="td">Assets move identically. No diversification benefit whatsoever — same risk as owning either alone.</div></div>
+<div class="tc"><div class="tw">Correlation = 0.0</div><div class="td">Assets move independently. Combining them meaningfully reduces portfolio volatility without reducing expected return.</div></div>
+<div class="tc"><div class="tw">Correlation = −1.0</div><div class="td">Assets move perfectly opposite. In theory, a perfect hedge — zero risk. Rare in practice.</div></div>
+<div class="tc"><div class="tw">Practical Range</div><div class="td">US stocks/bonds: ~−0.1 to −0.2. US/International stocks: ~0.7–0.8. Gold/stocks: ~0.0 to 0.1.</div></div>
+</div>
+<div class="box eg"><div class="blabel">📊 Diversification in Action</div><p>Asset A: 10% expected return, 20% std dev<br/>Asset B: 10% expected return, 20% std dev<br/>Correlation A/B: 0.0<br/>50/50 portfolio: still 10% expected return, but standard deviation drops to ~14.1%<br/>Result: same expected return with 30% less risk — purely from combining two uncorrelated assets. This is the free lunch of diversification Markowitz identified.</p></div>
+<h3>The Efficient Frontier</h3>
+<p>The Efficient Frontier is the set of portfolios that offer the maximum expected return for each level of risk. Any portfolio below the frontier is sub-optimal — you could get either more return for the same risk, or the same return with less risk by moving to the frontier.</p>
+<p>The optimal portfolio for any investor sits at the point on the efficient frontier that matches their personal risk tolerance — not the highest-return portfolio (too much risk) and not the lowest-risk portfolio (too low return).</p>
+<h3>Asset Allocation — The Most Important Decision</h3>
+<p>Research by Brinson, Hood, and Beebower (1986, 1991) found that <strong>asset allocation explains over 90% of the variation in long-term portfolio returns</strong>. Stock selection and market timing — what most investors focus on — explain less than 10%. This is perhaps the most important finding in all of investment management.</p>
+<p>The strategic question: what percentage goes into each major asset class?</p>
+<div class="tg">
+<div class="tc"><div class="tw">Conservative (30/70)</div><div class="td">30% stocks, 70% bonds/cash. Prioritizes capital preservation. Historical return ~5–6%/yr. Suited for those within 5 years of needing the money.</div></div>
+<div class="tc"><div class="tw">Moderate (60/40)</div><div class="td">60% stocks, 40% bonds. The classic balanced portfolio. Historical return ~7–8%/yr. Good balance of growth and stability.</div></div>
+<div class="tc"><div class="tw">Growth (80/20)</div><div class="td">80% stocks, 20% bonds. Prioritizes long-term growth. Historical return ~8–9%/yr. Requires tolerance for 30–40% drawdowns.</div></div>
+<div class="tc"><div class="tw">Aggressive (100/0)</div><div class="td">100% stocks. Maximum long-term growth. Historical return ~10%/yr. Drawdowns of 50%+ possible. Only suitable with 20+ year horizon.</div></div>
+</div>
+<h3>Rebalancing — Systematic Sell High, Buy Low</h3>
+<p>As asset classes grow at different rates, your portfolio drifts from target allocations. Rebalancing — selling what has grown above target and buying what has fallen below — restores your intended risk profile and systematically enforces disciplined buy-low, sell-high behavior without emotional decision-making.</p>
+<div class="box tip"><div class="blabel">🌸 The Bottom Line</div><p>You cannot control market returns. You can control your asset allocation, your costs (expense ratios), your tax efficiency, and your behavior. Focusing relentlessly on these four controllable factors — rather than stock-picking or market timing — is what the evidence consistently shows produces superior long-term outcomes.</p></div>`,
+    quiz:[
+      {q:'What does the Efficient Frontier represent?',opts:['The best-performing stocks of the past decade','The set of portfolios offering maximum return for each level of risk','The minimum allocation to bonds at each age','A strategy of 100% equity allocation'],ans:1,ex:'The Efficient Frontier is the curve of optimal portfolios — each offering the highest possible expected return for a given standard deviation (risk). Portfolios below the frontier are sub-optimal: same risk, less return.'},
+      {q:'What percentage of long-term portfolio return variation is explained by asset allocation according to Brinson et al.?',opts:['About 30%','About 60%','Over 90%','About 50%'],ans:2,ex:'Brinson, Hood, and Beebower found asset allocation explains 90%+ of long-term return variation across portfolios. Individual stock selection and market timing — the focus of most investors — explain less than 10%.'},
+      {q:'Two assets each have 15% expected return and 20% std dev with a correlation of −0.2. Combining them 50/50 will:',opts:['Increase expected return above 15%','Have no effect on risk since they have the same std dev','Reduce portfolio standard deviation below 20% while maintaining ~15% expected return','Reduce both return and risk equally'],ans:2,ex:'Combining imperfectly correlated assets reduces portfolio variance below the weighted average of individual variances. With negative correlation, the risk reduction is even more pronounced — the same expected return with meaningfully lower volatility.'},
+    ]
+  },
+  {
+    unit:'Unit 4 — Investment Management',title:'Investment Strategies for Retirement',
+    subtitle:'How to build, manage, and withdraw from a retirement portfolio — covering the full lifecycle from accumulation to distribution.',
+    terms:[{word:'Defined Contribution Plan',def:'You and employer contribute; you bear investment risk'},{word:'4% Rule',def:'Withdraw 4% of portfolio annually for 30-year sustainability'},{word:'Sequence of Returns Risk',def:'Bad early returns can permanently deplete a retirement portfolio'},{word:'Target-Date Fund',def:'Auto-adjusts allocation toward conservative as retirement approaches'}],
+    content:`<h3>Retirement Is Not One Thing — It Is Three Completely Different Phases</h3>
+<p>Most people think of "saving for retirement" as one long journey that ends when you retire. In reality, managing money for retirement involves three distinct phases — each with completely different goals, strategies, and rules. Applying the strategy from one phase to another is a serious and common mistake.</p>
+<div class="tg">
+<div class="tc"><div class="tw">Phase 1: Accumulation (Ages ~20–55)</div><div class="td">Goal: grow wealth as aggressively as your risk tolerance allows. You have decades before you need this money. Market crashes are buying opportunities, not emergencies. High equity allocation (80–100%). Maximum savings rate.</div></div>
+<div class="tc"><div class="tw">Phase 2: Pre-Retirement (Ages ~55–65)</div><div class="td">Goal: protect what you have built while maintaining enough growth to combat inflation. Gradually reduce stock exposure. Begin modeling your retirement income needs. Do not make sudden dramatic shifts — gradual is better.</div></div>
+<div class="tc"><div class="tw">Phase 3: Distribution (Ages 65+)</div><div class="td">Goal: generate sustainable income for potentially 30+ years without running out of money. Manage withdrawal rate carefully. Sequence of returns risk becomes the primary concern. Your portfolio must outlast you.</div></div>
+</div>
+<h3>Account Priority: Where to Save First</h3>
+<ol>
+<li><strong>401(k) up to employer match</strong> — Free money. A 50% match is a guaranteed 50% return. Always prioritize this first, unconditionally.</li>
+<li><strong>Roth IRA ($7,000/yr)</strong> — Tax-free growth forever. The most powerful single account for long-term wealth building, particularly for those early in their careers.</li>
+<li><strong>Max out 401(k) ($23,500/yr)</strong> — Remaining 401(k) space. Pre-tax contributions, tax-deferred growth.</li>
+<li><strong>Taxable brokerage</strong> — No limits, full flexibility. Use for additional investing once tax-advantaged space is maximized.</li>
+</ol>
+<div class="box eg"><div class="blabel">📊 The Retirement Math</div><p>Starting at 25, investing $1,000/month into a Roth IRA + 401(k), averaging 8%/yr:<br/>Age 35: ~$180,000<br/>Age 45: ~$590,000<br/>Age 55: ~$1,490,000<br/>Age 65: ~$3,500,000<br/>Total contributions: $480,000 over 40 years. Compounding built the other $3,020,000 — completely tax-free in the Roth portion.</p></div>
+<h3>The 4% Rule — Sustainable Withdrawal</h3>
+<p>The "4% Rule" (from the Trinity Study, 1998) states that a retiree can withdraw 4% of their initial portfolio value annually, adjusted for inflation each year, with a high probability of the portfolio lasting 30 years. The target portfolio size: <strong>25× your annual expenses</strong>.</p>
+<div class="box eg"><div class="blabel">📊 4% Rule in Practice</div><p>Annual retirement expenses: $80,000<br/>Required portfolio: $80,000 × 25 = <strong>$2,000,000</strong><br/>Year 1 withdrawal: $80,000 (4%)<br/>Year 2 (3% inflation): $82,400<br/>A 60% stock/40% bond portfolio historically supported this withdrawal rate over 95%+ of 30-year periods from 1926–1995.</p></div>
+<h3>Sequence of Returns Risk — The Most Dangerous Retirement Risk</h3>
+<p>Sequence of returns risk is the danger that poor investment returns early in retirement can permanently damage a portfolio, even if the long-term average return is identical to a scenario with better early returns. This occurs because you are withdrawing from the portfolio — each withdrawal leaves less capital to recover when markets rebound.</p>
+<div class="box warn"><div class="blabel">⚠️ Mitigation Strategies</div><p><strong>Cash buffer:</strong> Keep 1–2 years of expenses in cash/short-term bonds. During a market crash, draw from cash rather than selling equities at depressed prices.<br/><strong>Flexible withdrawals:</strong> Reduce withdrawals by 10–15% during severe down markets to preserve capital.<br/><strong>Bucket strategy:</strong> Bucket 1 (0–3 years, cash), Bucket 2 (3–10 years, bonds), Bucket 3 (10+ years, stocks). Replenish buckets from the longest horizon during good markets.</p></div>
+<h3>Corporate Asset Management</h3>
+<p>The same principles apply when managing corporate treasury assets or institutional portfolios. Corporate asset managers must balance:</p>
+<ul>
+<li><strong>Liquidity requirements</strong> — maintaining sufficient liquid assets to meet operating obligations</li>
+<li><strong>Return maximization</strong> — generating appropriate returns on excess cash</li>
+<li><strong>Risk constraints</strong> — operating within board-mandated risk parameters (investment policy guidelines)</li>
+<li><strong>Liability matching</strong> — defined benefit pension funds must match asset duration to liability duration to minimize funding gaps</li>
+</ul>`,
+    quiz:[
+      {q:'What is the required portfolio size to retire on $60,000/year using the 4% rule?',opts:['$600,000','$1,000,000','$1,500,000','$2,400,000'],ans:2,ex:'4% Rule: required portfolio = Annual Expenses × 25 = $60,000 × 25 = $1,500,000. Withdrawing 4% of $1,500,000 = $60,000/yr. This has historically supported 30+ years of withdrawals in most market scenarios.'},
+      {q:'You retire at 65 with $1M and the market immediately drops 40%. Why is this particularly dangerous vs. the same drop at age 35?',opts:['It isn\'t — the long-term return will average out','Because at 65 you are withdrawing from the portfolio while it is depressed, leaving less capital to recover — sequence of returns risk','Because at 65 you have more assets to lose','Because Social Security stops paying during crashes'],ans:1,ex:'Sequence of returns risk: withdrawing from a depleted portfolio after an early-retirement crash means less capital for the recovery. At 35, you are contributing — a crash is a buying opportunity. At 65, you are withdrawing — a crash is a permanent impairment of future income.'},
+      {q:'In what order should you prioritize retirement savings accounts?',opts:['Taxable brokerage first, then IRA, then 401(k)','401(k) to match → Roth IRA → Max 401(k) → Taxable brokerage','Roth IRA first, regardless of employer match','Traditional IRA always before 401(k)'],ans:1,ex:'The employer match is free money — always capture 100% of it first. Then the Roth IRA ($7k/yr, tax-free growth). Then max the 401(k) ($23,500/yr). Finally, taxable brokerage for additional investing. This sequence maximizes the tax efficiency of every dollar saved.'},
+    ]
+  },
+  {
+    unit:'Unit 5 — Personal Finance',title:'Managing Your Money: Systems That Build Wealth',
+    subtitle:'Budgeting frameworks, savings systems, and the operational structure of managing your personal finances like a CFO.',
+    terms:[{word:'50/30/20 Rule',def:'50% needs, 30% wants, 20% savings — foundational budget framework'},{word:'Emergency Fund',def:'3–6 months expenses in liquid savings — non-negotiable foundation'},{word:'Net Worth',def:'Total assets minus total liabilities — the definitive wealth measure'},{word:'Pay Yourself First',def:'Automate savings before discretionary spending — the most effective savings habit'}],
+    content:`<h3>Managing Your Money Like a Professional</h3>
+<p>Here is the honest truth about personal finance: most people's relationship with money is completely reactive. Money comes in, some of it gets spent on necessities, whatever is left over might get spent on wants, and if anything survives after that, it gets saved. This reactive approach virtually guarantees that savings will always be whatever happens to be left over — which is usually nothing.</p>
+<p>Wealthy people do the opposite. They treat their personal finances the way a Chief Financial Officer runs a corporation: proactively, systematically, with every dollar assigned a purpose before it is ever spent. A CFO does not "see what's left after expenses." A CFO decides in advance exactly where every dollar goes, tracks it, and holds the plan accountable.</p>
+<p>This lesson teaches you to become the CFO of your own financial life.</p>
+<h3>The Non-Negotiable Foundation: Emergency Fund</h3>
+<p>Before any investment discussion, one prerequisite must be in place: a fully funded emergency fund of <strong>3–6 months of essential living expenses</strong> held in a high-yield savings account.</p>
+<p>Without this, a single unexpected event — job loss, medical emergency, car repair — forces you to liquidate investments, potentially at the worst time (market downturns create both job losses and portfolio drops simultaneously). The emergency fund is not an investment. It is insurance against having to disrupt your investment strategy.</p>
+<div class="box eg"><div class="blabel">📊 Emergency Fund Sizing</div><p>Monthly essential expenses: rent $1,500 + food $500 + utilities $200 + transportation $300 + insurance $200 = $2,700/mo<br/>3-month fund: $8,100 | 6-month fund: $16,200<br/>Hold in a high-yield savings account (currently 4.5–5.5% APY). Not invested in stocks — must be accessible immediately without market risk.</p></div>
+<h3>The 50/30/20 Budgeting Framework</h3>
+<p>The 50/30/20 rule, popularized by Senator Elizabeth Warren in "All Your Worth," provides a simple, sustainable framework for allocating net (after-tax) income:</p>
+<div class="tg">
+<div class="tc"><div class="tw">50% — Needs</div><div class="td">Non-negotiable fixed costs: housing, utilities, groceries, transportation, insurance, minimum debt payments. If this exceeds 50%, your cost structure needs adjustment before investment goals can be met.</div></div>
+<div class="tc"><div class="tw">30% — Wants</div><div class="td">Discretionary spending: dining, entertainment, travel, subscriptions, hobbies. The most adjustable category — cutting here creates the most immediate cash flow for savings.</div></div>
+<div class="tc"><div class="tw">20% — Savings & Debt</div><div class="td">Emergency fund → retirement accounts → debt above 6% → taxable investments. This category builds the financial future. Automate it before the paycheck hits your checking account.</div></div>
+</div>
+<h3>Pay Yourself First — The Most Powerful Savings Habit</h3>
+<p>The most reliable way to save is to remove the decision entirely. Set up automatic transfers from your paycheck directly to your savings and investment accounts on payday — before you can spend the money. Research consistently shows that people spend whatever is in their checking account, regardless of income level. Automation solves this problem structurally.</p>
+<div class="box info"><div class="blabel">📌 Automation Sequence</div><p>Day 1 of month: paycheck deposits → $X auto-transfers to emergency fund → $Y auto-transfers to Roth IRA → $Z auto-transfers to brokerage → remainder available for living expenses.<br/>This sequence ensures savings happen with certainty. Discretionary spending is bounded by what remains — not the other way around.</p></div>
+<h3>Tracking Net Worth — The True Measure of Progress</h3>
+<p>Monthly income and spending are operational metrics. <strong>Net worth</strong> — total assets minus total liabilities — is the strategic metric. Growing net worth means you are genuinely building wealth, not just moving money around.</p>
+<p><strong>Calculate monthly:</strong> list all assets (cash, investments, real estate equity, retirement accounts) and all liabilities (mortgage, car loans, student loans, credit cards). The difference is your net worth. Review the trend quarterly.</p>
+<h3>Debt Strategy: Avalanche vs. Snowball</h3>
+<p>Any debt above approximately <strong>6–7% interest rate</strong> should be paid off before investing beyond employer match, because no investment reliably earns more than 7% with certainty. Below 4–5% (e.g., a 3.5% mortgage), investing is likely preferable on an expected value basis.</p>
+<div class="tg">
+<div class="tc"><div class="tw">Avalanche Method</div><div class="td">Pay minimums on all debts, then apply all extra cash to the highest-interest debt first. Mathematically optimal — minimizes total interest paid.</div></div>
+<div class="tc"><div class="tw">Snowball Method</div><div class="td">Pay off smallest balances first for psychological wins. Not mathematically optimal but research shows higher completion rates for those who struggle with motivation.</div></div>
+</div>
+<div class="box tip"><div class="blabel">🌸 The Operational Priority Order</div><p>1. Emergency fund (3–6 months) → 2. Eliminate high-interest debt (>7%) → 3. Capture full 401(k) employer match → 4. Max Roth IRA ($7,000) → 5. Max 401(k) ($23,500) → 6. Invest additional in taxable brokerage → 7. Pay down moderate-interest debt (4–7%) → 8. Pay down low-interest debt/invest remainder. Follow this sequence and wealth building is structurally inevitable over time.</p></div>`,
+    quiz:[
+      {q:'Your net income is $5,500/month. Using the 50/30/20 rule, how much goes to savings and investing?',opts:['$550','$1,100','$1,650','$2,750'],ans:1,ex:'20% of $5,500 = $1,100/month toward savings, debt repayment, and investing. This single habit, consistently applied and properly invested, builds substantial long-term wealth through compounding.'},
+      {q:'Why is the emergency fund held in cash (HYSA) rather than invested in stocks?',opts:['Because cash always outperforms stocks','To ensure immediate access without market risk — you may need it precisely when markets are declining','Because savings account interest is tax-free','There is no reason — it should be in stocks for higher returns'],ans:1,ex:'The emergency fund must be liquid and risk-free. Crises that require emergency funds (job loss, medical events) often coincide with market downturns. Invested funds would be worth less precisely when you need them most, forcing you to sell at the worst time.'},
+      {q:'You have $500/month extra after all essentials. You have a 20% APR credit card balance and a 3% mortgage. What is the correct priority?',opts:['Pay both equally','Invest all in S&P 500 — it historically beats 20%','Pay off the 20% credit card completely first, then invest','Pay the mortgage first since it\'s the largest balance'],ans:2,ex:'20% guaranteed interest savings on the credit card beats any expected investment return. No risk-free investment reliably returns 20%. After the high-interest debt is eliminated, the 3% mortgage has a lower rate than expected investment returns — shift to investing.'},
+    ]
+  },
+  {
+    unit:'Unit 6 — Wealth Distribution',title:'Where to Put Your Money & How to Distribute It',
+    subtitle:'A complete framework for allocating income across accounts, asset classes, and time horizons to systematically build a well-balanced, tax-efficient portfolio.',
+    terms:[{word:'Asset Location',def:'Which accounts to hold which assets for maximum tax efficiency'},{word:'Tax-Loss Harvesting',def:'Selling losers to offset gains — reducing current tax liability'},{word:'Glide Path',def:'The planned shift from aggressive to conservative allocation over time'},{word:'Income Waterfall',def:'A structured sequence for allocating incoming money across financial goals'}],
+    content:`<h3>The Single Most Practical Question in Personal Finance</h3>
+<p>Every time you receive a paycheck, you face the same question: where does this money go? Most people answer that question instinctively and inconsistently — they pay rent because they have to, buy groceries because they need to, buy whatever looks appealing, and maybe save whatever happens to be left. That approach — spending first and saving whatever remains — is why so many people feel financially stuck despite earning decent money.</p>
+<p>The professional approach is the exact opposite: you decide in advance, in a written system, exactly where every dollar goes the moment it arrives. You save and invest first. You spend from what remains. The shift from "save what's left" to "spend what's left after saving" is the single most important behavioral change in personal finance.</p>
+<h3>The Income Waterfall — Structuring Every Dollar</h3>
+<p>An <strong>income waterfall</strong> is a predetermined, sequential allocation of every dollar of income before it hits your spending account. Like water flowing from level to level, each dollar fills one bucket before overflowing to the next. This transforms wealth building from a discretionary act into an automatic, structural outcome.</p>
+<div class="box info"><div class="blabel">📌 The Complete Income Waterfall</div><p><strong>Level 1:</strong> Essential expenses (50% of net income — rent, food, transport, utilities, minimum debt payments)<br/><strong>Level 2:</strong> Emergency fund (until 6 months of expenses is fully funded)<br/><strong>Level 3:</strong> 401(k) contribution up to full employer match<br/><strong>Level 4:</strong> High-interest debt elimination (>7% APR)<br/><strong>Level 5:</strong> Roth IRA maximum ($7,000/yr)<br/><strong>Level 6:</strong> Remaining 401(k) maximum ($23,500/yr)<br/><strong>Level 7:</strong> Taxable brokerage investment<br/><strong>Level 8:</strong> Moderate debt paydown / discretionary savings<br/><strong>Overflow:</strong> Discretionary spending from whatever remains</p></div>
+<h3>Asset Location — Not Just What You Own, But Where</h3>
+<p>Asset location is the strategic placement of specific investments in specific account types to maximize after-tax returns. The principle: <em>put your least tax-efficient assets in tax-advantaged accounts, and your most tax-efficient assets in taxable accounts.</em></p>
+<div class="tg">
+<div class="tc"><div class="tw">Tax-Advantaged Accounts (401k, IRA)</div><div class="td">Best for: bond funds (taxed as ordinary income), REITs (high dividend distribution), actively traded funds (short-term gains), high-yield assets.</div></div>
+<div class="tc"><div class="tw">Roth IRA</div><div class="td">Best for: highest-growth assets — small-cap stocks, growth ETFs, individual stocks with high appreciation potential. Tax-free growth maximizes the Roth benefit.</div></div>
+<div class="tc"><div class="tw">Taxable Brokerage</div><div class="td">Best for: tax-efficient assets — index ETFs (minimal distributions), stocks held long-term (long-term capital gains rate), municipal bonds (tax-exempt interest).</div></div>
+<div class="tc"><div class="tw">HSA (Health Savings Account)</div><div class="td">Triple tax advantage: pre-tax contributions, tax-free growth, tax-free withdrawals for medical expenses. After 65, functions like a traditional IRA for any expense.</div></div>
+</div>
+<h3>Building the Well-Balanced Portfolio</h3>
+<p>A well-balanced portfolio has three dimensions: appropriate <strong>asset allocation</strong> for your risk tolerance and time horizon, proper <strong>diversification</strong> within each asset class, and maximum <strong>tax efficiency</strong> through strategic asset location.</p>
+<div class="box eg"><div class="blabel">📊 Complete Portfolio Framework — Ages 25–35</div><p><strong>Target Allocation:</strong> 90% stocks / 10% bonds<br/><br/><strong>Roth IRA ($7k):</strong> 100% VTI (total US stock market) — tax-free growth on highest-return asset<br/><strong>401(k) ($15k):</strong> 60% US stocks + 20% international + 20% bonds — tax-deferred, bonds here<br/><strong>Taxable Brokerage ($10k):</strong> 100% VOO (S&P 500 index, tax-efficient, long-term hold)<br/><br/><strong>Total:</strong> diversified across US, international, and bonds; tax-optimized by account; low-cost (avg expense ratio <0.10%)</p></div>
+<h3>The Glide Path — Evolving Your Allocation Over Time</h3>
+<p>Asset allocation is not static. As you age and your time horizon shortens, the portfolio should gradually shift from growth-oriented to preservation-oriented. This planned shift is called the <strong>glide path</strong>.</p>
+<div class="tg">
+<div class="tc"><div class="tw">Ages 20–35</div><div class="td">90–100% equities. Maximum time horizon. Bear markets are buying opportunities, not emergencies.</div></div>
+<div class="tc"><div class="tw">Ages 35–50</div><div class="td">80–90% equities. Increasing wealth means more to protect. Begin modest bond allocation.</div></div>
+<div class="tc"><div class="tw">Ages 50–65</div><div class="td">60–75% equities. Approaching distribution phase. Protecting accumulated wealth becomes more important.</div></div>
+<div class="tc"><div class="tw">Ages 65+</div><div class="td">40–60% equities. Must balance income generation, inflation protection, and capital preservation for a potentially 30+ year retirement.</div></div>
+</div>
+<h3>Distributing Incoming Money: A Monthly System</h3>
+<p>Every month when income arrives, process it through this system:</p>
+<ol>
+<li><strong>Day 1 (paycheck):</strong> Automate all transfers immediately — retirement contributions, savings, investment accounts. Do not wait.</li>
+<li><strong>Weekly:</strong> Confirm DCA investment executed correctly. Review budget categories vs. spending.</li>
+<li><strong>Monthly:</strong> Track net worth. Confirm all allocations are on target. No investment decisions — just monitoring.</li>
+<li><strong>Quarterly:</strong> Review portfolio vs. target allocation. Rebalance if any asset class has drifted more than 5% from target. Redirect new contributions to underweight positions before selling anything.</li>
+<li><strong>Annually:</strong> Full financial review. Update insurance, beneficiaries, estate documents. Assess whether target allocation still matches life situation. Max out all tax-advantaged accounts before year-end.</li>
+</ol>
+<div class="box tip"><div class="blabel">🌸 The Complete Picture</div><p>Wealth is built through the intersection of four factors: a high savings rate (controllable), low investment costs (controllable), tax efficiency (controllable), and time (partially controllable — start now). Market returns are the one factor you cannot control. Focusing obsessively on the four controllable factors and ignoring market noise is the professional approach to long-term wealth building — and it works.</p></div>`,
+    quiz:[
+      {q:'Which type of asset is most appropriately placed in a Roth IRA for maximum benefit?',opts:['Bond index funds','High-growth assets like small-cap stocks or growth ETFs','Municipal bonds (already tax-exempt)','Money market funds'],ans:1,ex:'The Roth IRA\'s tax-free growth is most valuable when applied to the highest-returning assets. A small-cap stock growing 1,000% over 30 years generates zero taxes in a Roth. The same growth in a taxable account would face substantial capital gains tax.'},
+      {q:'What is an "income waterfall"?',opts:['A chart showing income declining in retirement','A predetermined sequential system for allocating every dollar of income across financial goals','The process of converting assets to income at retirement','Monthly cash flow from bond coupon payments'],ans:1,ex:'An income waterfall is a structured, sequential allocation system — each incoming dollar fills the highest-priority bucket first before flowing to the next level. It transforms wealth building from a discretionary choice into an automatic structural outcome.'},
+      {q:'Your 90/10 stock/bond portfolio has drifted to 96/4 after a strong bull market. You are 28 years old. What should you do?',opts:['Immediately sell equities to restore 90/10','Do nothing — 96/4 is fine for your age','Direct all new contributions to bonds until the allocation returns to 90/10 — avoid selling and triggering taxes','Increase equity allocation since stocks are doing well'],ans:2,ex:'Direct new contributions to the underweight asset class (bonds) before selling. This avoids triggering capital gains taxes in taxable accounts. If the drift is minor and within your risk tolerance, rebalancing via contributions alone is the most tax-efficient approach.'},
+    ]
+  },
+  {
+    unit:'Unit 7 — Word Bank',title:'Finance & Investment Word Bank',
+    subtitle:'Complete glossary of financial theory, investment management, behavioral finance, and personal finance terminology.',
+    terms:[],content:'WORDBANK',quiz:[]
+  }
+];
+
+let cur=0;
+const done=new Set(JSON.parse(localStorage.getItem('fa_done')||'[]'));
+function save(){localStorage.setItem('fa_done',JSON.stringify([...done]))}
+function resetProg(){if(!confirm('Reset all progress?'))return;done.clear();save();cur=0;updProg();buildSB();render(0)}
+
+function pct(){
+  const n=LESSONS.filter(l=>l.quiz.length>0).length;
+  const d=[...done].filter(i=>LESSONS[i]&&LESSONS[i].quiz.length>0).length;
+  return Math.round((d/n)*100);
+}
+
+let tipIdx=0;
+function buildRP(l){
+  const p=pct();
+  const tip=TIPS[tipIdx];
+  const saved=localStorage.getItem('fa_notes')||'';
+  const termsHtml=l.terms.length?l.terms.map(t=>`<div class="mt"><div class="mw">${t.word}</div><div class="md">${t.def}</div></div>`).join(''):'<div style="font-size:11px;color:var(--mp)">No terms for this lesson.</div>';
+  document.getElementById('rp').innerHTML=`
+    <div class="rp-top">
+      <div class="rp-col">
+        <div class="rpt">Your Stats</div>
+        <div class="sc"><div class="sn">${done.size}/${LESSONS.length}</div><div class="sl">Lessons Done</div></div>
+        <div class="sc"><div class="sn">${p}%</div><div class="sl">Complete</div></div>
+        <div style="margin-top:10px"><div class="rpt">Key Terms</div>${termsHtml}</div>
+      </div>
+      <div class="rp-col">
+        <div class="rpt">Quick Reference</div>
+        <div class="qref-row"><span class="qrl">Rule of 72</span><span class="qrv">72 ÷ r = yrs</span></div>
+        <div class="qref-row"><span class="qrl">Real Return</span><span class="qrv">Nominal − Inflation</span></div>
+        <div class="qref-row"><span class="qrl">Sharpe Ratio</span><span class="qrv">(R−Rf) ÷ σ</span></div>
+        <div class="qref-row"><span class="qrl">4% Rule</span><span class="qrv">25× expenses</span></div>
+        <div class="qref-row"><span class="qrl">Good Sharpe</span><span class="qrv">&gt; 1.0</span></div>
+        <div class="qref-row"><span class="qrl">Emergency Fund</span><span class="qrv">3–6 months</span></div>
+        <div class="qref-row"><span class="qrl">Roth IRA limit</span><span class="qrv">$7,000/yr</span></div>
+        <div class="qref-row"><span class="qrl">401(k) limit</span><span class="qrv">$23,500/yr</span></div>
+        <div class="qref-row"><span class="qrl">50/30/20</span><span class="qrv">Needs/Wants/Save</span></div>
+        <div class="qref-row"><span class="qrl">Bonds correlation</span><span class="qrv">~−0.1 to −0.2</span></div>
+        <div class="qref-row"><span class="qrl">S&P 500 hist. ret.</span><span class="qrv">~10%/yr</span></div>
+        <div class="qref-row"><span class="qrl">Loss aversion</span><span class="qrv">2× pain of loss</span></div>
+      </div>
+    </div>
+    <div class="rp-bot">
+      <div class="rp-sec">
+        <div class="rpt">Finance Tip</div>
+        <div class="tip-card">
+          <div class="tip-lbl" id="tip-lbl">${tip.l}</div>
+          <div class="tip-txt" id="tip-txt">${tip.t}</div>
+          <div class="tip-nav">
+            <span class="tip-idx" id="tip-idx">${tipIdx+1} / ${TIPS.length}</span>
+            <div class="tip-arrows">
+              <button class="tip-arr" onclick="chgTip(-1)">←</button>
+              <button class="tip-arr" onclick="chgTip(1)">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes-wrap">
+        <div class="rpt">Course Notes</div>
+        <textarea class="notes" id="fa-notes" placeholder="Take notes as you study…" oninput="svNotes()">${saved}</textarea>
+        <div class="notes-sv" id="fa-sv"></div>
+      </div>
+    </div>`;
+}
+function chgTip(d){tipIdx=(tipIdx+d+TIPS.length)%TIPS.length;const t=TIPS[tipIdx];document.getElementById('tip-lbl').textContent=t.l;document.getElementById('tip-txt').textContent=t.t;document.getElementById('tip-idx').textContent=(tipIdx+1)+' / '+TIPS.length;}
+let svT;function svNotes(){clearTimeout(svT);const el=document.getElementById('fa-sv');el.textContent='';svT=setTimeout(()=>{localStorage.setItem('fa_notes',document.getElementById('fa-notes').value);el.textContent='✓ Saved';setTimeout(()=>{if(el)el.textContent=''},2000)},600);}
+
+function buildSB(){
+  let h='',lu='';
+  LESSONS.forEach((l,i)=>{
+    if(l.unit!==lu){h+=`<div class="su">${l.unit}</div>`;lu=l.unit}
+    const d=done.has(i);
+    h+=`<div class="si ${i===cur?'active':''} ${d?'done':''}" onclick="go(${i})"><div class="ln">${d?'✓':i+1}</div><div class="lname">${l.title}</div>${d?'<span class="ck">✓</span>':''}</div>`;
+  });
+  document.getElementById('sb').innerHTML=h;
+}
+
+function buildQ(quiz){
+  return quiz.map((q,qi)=>`
+    <div style="margin-bottom:20px">
+      <div class="qq">${qi+1}. ${q.q}</div>
+      <div class="qow">${q.opts.map((o,oi)=>`<button class="qo" onclick="ans(${qi},${oi},${q.ans},'${q.ex.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}</div>
+      <div class="qfb" id="fb${qi}"></div>
+    </div>`).join('');
+}
+function ans(qi,chosen,correct,ex,el){
+  el.closest('.qow').querySelectorAll('.qo').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('fb'+qi);
+  if(chosen===correct){el.classList.add('cor');fb.className='qfb show cor';fb.textContent='✓ '+ex;}
+  else{el.classList.add('wrg');el.closest('.qow').querySelectorAll('.qo')[correct].classList.add('cor');fb.className='qfb show wrg';fb.textContent='✗ '+ex;}
+}
+
+// Word bank
+let wbCat='All',wbQ2='';
+const CATS=['All',...[...new Set(WB.map(w=>w.c))]];
+function renderWB(){
+  const f=WB.filter(w=>(wbCat==='All'||w.c===wbCat)&&(!wbQ2||w.w.toLowerCase().includes(wbQ2)||w.d.toLowerCase().includes(wbQ2)));
+  document.getElementById('wb-count').textContent=f.length+' terms';
+  document.getElementById('wb-grid').innerHTML=f.map(w=>`<div class="wcard"><div class="wcat-tag">${w.c}</div><div class="wword">${w.w}</div><div class="wdef">${w.d}</div>${w.ex?`<div class="wex">${w.ex}</div>`:''}</div>`).join('');
+}
+function wbFilter(q){wbQ2=q.toLowerCase();renderWB();}
+function wbSetCat(c,el){wbCat=c;document.querySelectorAll('.wcat').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderWB();}
+
+function render(i){
+  const l=LESSONS[i];
+  const isLast=i===LESSONS.length-1;
+  const isWB=l.content==='WORDBANK';
+  let body=isWB?`<input class="wb-search" placeholder="Search terms…" oninput="wbFilter(this.value)"/><div class="wb-cats">${CATS.map(c=>`<button class="wcat ${c==='All'?'active':''}" onclick="wbSetCat('${c}',this)">${c}</button>`).join('')}</div><div class="wb-count" id="wb-count"></div><div class="wb-grid" id="wb-grid"></div>`:l.content;
+  let quiz=l.quiz.length?`<div class="qs"><div class="qt">Knowledge Check</div><div class="qst">Test what you just learned</div>${buildQ(l.quiz)}</div>`:'';
+  let doneBtn=done.has(i)?`<button class="btn btn-o" style="color:var(--gr);border-color:var(--gd)">✓ Complete</button>`:`<button class="btn btn-g" onclick="markDone(${i})">${isWB?'Word Bank Complete ✓':'Mark Complete ✓'}</button>`;
+  document.getElementById('mc').innerHTML=`
+    <div class="utag">${l.unit}</div>
+    <div class="ltitle">${l.title}</div>
+    <div class="lsub">${l.subtitle}</div>
+    <div class="cb">${body}</div>
+    ${quiz}
+    <div class="nav">
+      <button class="btn btn-o" onclick="go(${i-1})" ${i===0?'disabled':''}>← Prev</button>
+      ${doneBtn}
+      ${isLast?`<button class="btn btn-p" onclick="showComp()">Finish 🎉</button>`:`<button class="btn btn-p" onclick="go(${i+1})">Next →</button>`}
+    </div>`;
+  buildRP(l);
+  document.getElementById('mc').scrollTop=0;
+  if(isWB)renderWB();
+}
+function markDone(i){done.add(i);save();updProg();buildSB();render(i);}
+function go(i){if(i<0||i>=LESSONS.length)return;cur=i;buildSB();render(i);}
+function updProg(){const p=pct();document.getElementById('pbar').style.width=p+'%';document.getElementById('ppct').textContent=p+'%';}
+function showComp(){document.getElementById('mc').innerHTML=`<div class="comp"><div style="font-size:60px;margin-bottom:16px">🌸</div><h2>Course Complete!</h2><p>You have completed the Finance Academy — covering financial theory, risk measurement, behavioral biases, modern portfolio theory, retirement management, personal finance systems, and wealth distribution strategy.</p><button class="btn btn-p" style="margin-top:8px" onclick="go(0)">Review from Start</button></div>`;}
+
+buildSB();render(0);updProg();
+</script>
+</body>
+</html>
